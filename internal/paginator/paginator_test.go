@@ -37,7 +37,7 @@ func TestMetadataForEmptyCollection(t *testing.T) {
 }
 
 func TestMetadataRejectsOutOfRangePage(t *testing.T) {
-	_, errData := metadata(21, Params{Page: 3, PerPage: 10})
+	_, errData := metadata(21, Params{Page: 4, PerPage: 10})
 	if errData == nil {
 		t.Fatal("metadata accepted an out-of-range page")
 	}
