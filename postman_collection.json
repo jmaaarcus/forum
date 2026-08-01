@@ -1,0 +1,844 @@
+{
+    "info": {
+        "_postman_id": "7ec5c8f2-3ef0-49b3-b4f8-forum-forum",
+        "name": "Forum API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Capabilities",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/auth/capabilities",
+                            "host": ["{{base_url}}"],
+                            "path": ["auth", "capabilities"]
+                        }
+                    }
+                },
+                {
+                    "name": "Sign up",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/sign_up",
+                            "host": ["{{base_url}}"],
+                            "path": ["auth", "sign_up"]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"first_name\": \"Ada\",\n  \"last_name\": \"Lovelace\",\n  \"username\": \"ada.lovelace\",\n  \"email\": \"ada@example.com\",\n  \"password\": \"a-very-long-development-password\",\n  \"terms_agreement\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Sign in",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/sign_in",
+                            "host": ["{{base_url}}"],
+                            "path": ["auth", "sign_in"]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"ada@example.com\",\n  \"password\": \"a-very-long-development-password\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Current user",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/profiles/me",
+                            "host": ["{{base_url}}"],
+                            "path": ["profiles", "me"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Questions",
+            "item": [
+                {
+                    "name": "Search questions",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions?q=convergence&tag=real-analysis&status=all&sort=active&page=1&per_page=20",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions?q=convergence&tag=real-analysis&status=all&sort=active&page=1&per_page=20"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Content",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text",
+                                "disabled": true
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "questions", "{{question_slug}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Related questions",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}/related?limit=8",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions",
+                                "{{question_slug}}",
+                                "related"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "8"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Question answers",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}/answers?page=1&per_page=50",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions",
+                                "{{question_slug}}",
+                                "answers?page=1&per_page=50"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Vote question",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}/vote",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions",
+                                "{{question_slug}}",
+                                "vote"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"value\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Vote answer",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/answers/{{answer_id}}/vote",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "answers",
+                                "{{answer_id}}",
+                                "vote"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"value\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Accept answer",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}/answers/{{answer_id}}/accept",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions",
+                                "{{question_slug}}",
+                                "answers",
+                                "{{answer_id}}",
+                                "accept"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Hashtags",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/forum/tags?q=analysis",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "tags?q=analysis"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Multipart examples",
+            "item": [
+                {
+                    "name": "Create question",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "title",
+                                    "value": "Why does $\\bigint_0^1 f_n(x)\\,dx$ converge?",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "body",
+                                    "value": "Let $f_n\\to f$ uniformly. How do we prove that $f$ is continuous?",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": "real-analysis",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": "uniform-convergence",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "files",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "questions"]
+                        }
+                    }
+                },
+                {
+                    "name": "Post answer",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "body",
+                                    "value": "Fix $x_0$ and use uniform convergence to control $|f-f_N|$.",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "files",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}/answers",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions",
+                                "{{question_slug}}",
+                                "answers"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Send message with files",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "username",
+                                    "value": "recipient-username",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "text",
+                                    "value": "Here is the TeX source.",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "files",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/chats/messages",
+                            "host": ["{{base_url}}"],
+                            "path": ["chats", "messages"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Messaging",
+            "item": [
+                {
+                    "name": "List chats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/chats?page=1&per_page=30",
+                            "host": ["{{base_url}}"],
+                            "path": ["chats?page=1&per_page=30"]
+                        }
+                    }
+                },
+                {
+                    "name": "Chat messages",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/chats/{{chat_id}}?page=1&per_page=100",
+                            "host": ["{{base_url}}"],
+                            "path": ["chats", "{{chat_id}}?page=1&per_page=100"]
+                        }
+                    }
+                },
+                {
+                    "name": "Download attachment",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/files/{{file_id}}?download=true",
+                            "host": ["{{base_url}}"],
+                            "path": ["files", "{{file_id}}?download=true"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Profiles and activity",
+            "item": [
+                {
+                    "name": "Public forum profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/profiles/profile/{{username}}/forum?tab=questions&page=1&per_page=10",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "profiles",
+                                "profile",
+                                "{{username}}",
+                                "forum?tab=questions&page=1&per_page=10"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Edit profile text",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "type": "text",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/profiles/profile",
+                            "host": ["{{base_url}}"],
+                            "path": ["profiles", "profile"]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"first_name\": \"Ada\",\n  \"last_name\": \"Lovelace\",\n  \"bio\": \"Working on analysis and number theory.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Upload avatar and cover",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/profiles/profile/media",
+                            "host": ["{{base_url}}"],
+                            "path": ["profiles", "profile", "media"]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "avatar",
+                                    "type": "file",
+                                    "src": []
+                                },
+                                {
+                                    "key": "cover",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Editing and flat comments",
+            "item": [
+                {
+                    "name": "Edit question",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "questions", "{{question_slug}}"]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "title",
+                                    "type": "text",
+                                    "value": "Updated question title"
+                                },
+                                {
+                                    "key": "body",
+                                    "type": "text",
+                                    "value": "Updated body with $\\LaTeX$."
+                                },
+                                {
+                                    "key": "tags",
+                                    "type": "text",
+                                    "value": "real-analysis"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete question",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "questions", "{{question_slug}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Edit answer",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/answers/{{answer_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "answers", "{{answer_id}}"]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "body",
+                                    "type": "text",
+                                    "value": "Updated answer with $$x^2$$."
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete answer",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/answers/{{answer_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "answers", "{{answer_id}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "List question comments",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}/comments?page=1&per_page=100",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions",
+                                "{{question_slug}}",
+                                "comments?page=1&per_page=100"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add question comment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "type": "text",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/questions/{{question_slug}}/comments",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "questions",
+                                "{{question_slug}}",
+                                "comments"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"body\": \"Could you clarify the domain of $f$?\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Reply to any comment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "type": "text",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/comments/{{comment_id}}/replies",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "forum",
+                                "comments",
+                                "{{comment_id}}",
+                                "replies"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"body\": \"@username This also works on compact subsets.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Edit comment or reply",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "type": "text",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/comments/{{comment_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "comments", "{{comment_id}}"]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"body\": \"Edited clarification with $\\varepsilon>0$.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Delete comment and descendant replies",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "type": "text",
+                                "value": "Bearer {{access_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/forum/comments/{{comment_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["forum", "comments", "{{comment_id}}"]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000/api/v1"
+        },
+        {
+            "key": "access_token",
+            "value": ""
+        },
+        {
+            "key": "question_slug",
+            "value": ""
+        },
+        {
+            "key": "answer_id",
+            "value": ""
+        },
+        {
+            "key": "chat_id",
+            "value": ""
+        },
+        {
+            "key": "file_id",
+            "value": ""
+        },
+        {
+            "key": "username",
+            "value": ""
+        },
+        {
+            "key": "comment_id",
+            "value": ""
+        },
+        {
+            "key": "viewer_id",
+            "value": "postman-browser-1"
+        }
+    ]
+}
+

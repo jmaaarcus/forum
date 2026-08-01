@@ -1,0 +1,14 @@
+.git
+.github
+.env*
+!.env.example
+*.log
+*.out
+*.test
+bin
+tmp
+coverage.out
+README.md
+SECURITY.md
+postman_collection.json
+docker-compose*.yml

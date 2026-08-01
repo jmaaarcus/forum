@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+forum-api
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.test
+coverage.out
+
+# Local configuration and runtime files
+.env*
+!.env.example
+tmp/
+*.log
+
+# Go workspace and editor files
+go.work
+.DS_Store
+.idea/
+.vscode/
